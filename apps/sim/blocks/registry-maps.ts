@@ -355,7 +355,6 @@ import { ProfoundBlock, ProfoundBlockMeta, ProfoundV2Block } from '@/blocks/bloc
 import { ProspeoBlock, ProspeoBlockMeta } from '@/blocks/blocks/prospeo'
 import { PulseBlock, PulseBlockMeta, PulseV2Block, PulseV3Block } from '@/blocks/blocks/pulse'
 import { QdrantBlock, QdrantBlockMeta, QdrantV2Block } from '@/blocks/blocks/qdrant'
-import { ReadAnyDocBlock, ReadAnyDocBlockMeta } from '@/blocks/blocks/readanydoc'
 import { QualysBlock, QualysBlockMeta } from '@/blocks/blocks/qualys'
 import { QuartrBlock, QuartrBlockMeta, QuartrV2Block } from '@/blocks/blocks/quartr'
 import { QuickBooksBlock, QuickBooksBlockMeta } from '@/blocks/blocks/quickbooks'
@@ -365,6 +364,7 @@ import { RailwayBlock, RailwayBlockMeta, RailwayV2Block } from '@/blocks/blocks/
 import { RampBlock, RampBlockMeta } from '@/blocks/blocks/ramp'
 import { RB2BBlock, RB2BBlockMeta, RB2BV2Block } from '@/blocks/blocks/rb2b'
 import { RDSBlock, RDSBlockMeta, RDSV2Block } from '@/blocks/blocks/rds'
+import { ReadAnyDocBlock, ReadAnyDocBlockMeta } from '@/blocks/blocks/readanydoc'
 import { RedditBlock, RedditBlockMeta } from '@/blocks/blocks/reddit'
 import { RedisBlock, RedisBlockMeta } from '@/blocks/blocks/redis'
 import {

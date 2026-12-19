@@ -5464,6 +5464,7 @@ import {
   rdsQueryTool,
   rdsUpdateTool,
 } from '@/tools/rds'
+import { readAnyDocExtractTool, readAnyDocParseTool } from '@/tools/readanydoc'
 import {
   redditDeleteTool,
   redditEditTool,
@@ -5528,7 +5529,6 @@ import {
   redisSetTool,
   redisTtlTool,
 } from '@/tools/redis'
-import { readAnyDocExtractTool, readAnyDocParseTool } from '@/tools/readanydoc'
 import { reductoParserTool, reductoParserV2Tool } from '@/tools/reducto'
 import {
   resendCancelEmailTool,
