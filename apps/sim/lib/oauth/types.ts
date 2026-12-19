@@ -65,6 +65,7 @@ export const MICROSOFT_APP_SERVICE_ACCOUNT_PROVIDER_ID = 'microsoft-app-service-
 
 export type OAuthProvider =
   | 'qdrant'
+  | 'readanydoc'
   | 'iru'
   | 'railway'
   | 'cbinsights'
@@ -270,6 +271,7 @@ export type OAuthProvider =
 
 export type OAuthService =
   | 'qdrant'
+  | 'readanydoc'
   | 'iru'
   | 'railway'
   | 'cbinsights'

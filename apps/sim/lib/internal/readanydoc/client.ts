@@ -5,6 +5,7 @@ import {
   validateUrlWithDNS,
 } from '@/lib/core/security/input-validation.server'
 import { ReadAnyDocOperationError } from '@/lib/internal/readanydoc/errors'
+import { readAnyDocAuthHeaders } from '@/lib/internal/readanydoc/protocol'
 
 /** Normalizes a user's ReadAnyDoc server URL to the base the API routes hang off. */
 export function normalizeReadAnyDocServerUrl(raw: string | undefined): string {
@@ -16,11 +17,6 @@ export function normalizeReadAnyDocServerUrl(raw: string | undefined): string {
       error: `Invalid ReadAnyDoc server URL: ${error instanceof Error ? error.message : String(error)}`,
     })
   }
-}
-
-/** The bearer header a ReadAnyDoc server checks against its READANYDOC_API_KEY. */
-export function readAnyDocAuthHeaders(apiKey: string): Record<string, string> {
-  return { Authorization: `Bearer ${apiKey}` }
 }
 
 /**

@@ -147,6 +147,7 @@ import {
   ProfoundIcon,
   PulseIcon,
   QdrantIcon,
+  ReadAnyDocIcon,
   QualysIcon,
   QuartrIcon,
   QuickBooksIcon,
@@ -2366,6 +2367,23 @@ export const OAUTH_PROVIDERS: Record<string, OAuthProviderConfig> = {
       },
     },
     defaultService: 'splunk',
+  },
+  readanydoc: {
+    name: 'ReadAnyDoc',
+    icon: ReadAnyDocIcon,
+    services: {
+      readanydoc: {
+        name: 'ReadAnyDoc',
+        description: 'Parse documents and extract fields on your own ReadAnyDoc server.',
+        providerId: 'readanydoc',
+        serviceAccountProviderId: 'readanydoc-service-account',
+        icon: ReadAnyDocIcon,
+        baseProviderIcon: ReadAnyDocIcon,
+        scopes: [],
+        authType: 'service_account',
+      },
+    },
+    defaultService: 'readanydoc',
   },
   qdrant: {
     name: 'Qdrant',

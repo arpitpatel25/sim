@@ -317,6 +317,7 @@ export const SPLUNK_SERVICE_ACCOUNT_PROVIDER_ID = 'splunk-service-account' as co
 export const CBINSIGHTS_SERVICE_ACCOUNT_PROVIDER_ID = 'cbinsights-service-account' as const
 export const RAILWAY_SERVICE_ACCOUNT_PROVIDER_ID = 'railway-service-account' as const
 export const QDRANT_SERVICE_ACCOUNT_PROVIDER_ID = 'qdrant-service-account' as const
+export const READANYDOC_SERVICE_ACCOUNT_PROVIDER_ID = 'readanydoc-service-account' as const
 export const IRU_SERVICE_ACCOUNT_PROVIDER_ID = 'iru-service-account' as const
 
 const SHOPIFY_DOMAIN_HINT_REGEX = /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/i
@@ -461,6 +462,7 @@ export type TokenServiceAccountProviderId =
   | typeof CBINSIGHTS_SERVICE_ACCOUNT_PROVIDER_ID
   | typeof RAILWAY_SERVICE_ACCOUNT_PROVIDER_ID
   | typeof QDRANT_SERVICE_ACCOUNT_PROVIDER_ID
+  | typeof READANYDOC_SERVICE_ACCOUNT_PROVIDER_ID
   | typeof FLOW_SERVICE_ACCOUNT_PROVIDER_ID
   | typeof IRU_SERVICE_ACCOUNT_PROVIDER_ID
 
@@ -2990,6 +2992,32 @@ export const TOKEN_SERVICE_ACCOUNT_DESCRIPTORS: Record<
       "Create an account or workspace token in your Railway account settings, or a project token in a project's settings. A workspace token is scoped to one workspace, so enter that workspace's ID as well.",
     invalidCredentialsHelp:
       'Railway rejected this token. Check that the token type matches the scope you created it with, and for a workspace token that the workspace ID is the one it was created in.',
+  },
+  [READANYDOC_SERVICE_ACCOUNT_PROVIDER_ID]: {
+    providerId: READANYDOC_SERVICE_ACCOUNT_PROVIDER_ID,
+    serviceLabel: 'ReadAnyDoc',
+    tokenNoun: 'API key',
+    connectNoun: 'API key',
+    fields: [
+      {
+        id: 'apiToken',
+        label: 'API key',
+        placeholder: 'The READANYDOC_API_KEY set on your server',
+        secret: true,
+      },
+      {
+        id: 'domain',
+        label: 'Server URL',
+        placeholder: 'https://readanydoc.example.com',
+        secret: false,
+        url: true,
+      },
+    ],
+    docsUrl: 'https://docs.sim.ai/integrations/readanydoc',
+    helpText:
+      'Run your own ReadAnyDoc server (`readanydoc serve` or its Docker image) with READANYDOC_API_KEY set, at a URL Sim can reach. Enter that key and the server URL.',
+    invalidCredentialsHelp:
+      'The ReadAnyDoc server rejected this key. Check that it matches READANYDOC_API_KEY on the server at this URL.',
   },
   [QDRANT_SERVICE_ACCOUNT_PROVIDER_ID]: {
     providerId: QDRANT_SERVICE_ACCOUNT_PROVIDER_ID,

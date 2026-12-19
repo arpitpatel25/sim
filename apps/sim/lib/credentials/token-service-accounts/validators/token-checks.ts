@@ -22,6 +22,7 @@ import {
 } from '@/lib/credentials/token-service-accounts/validators/http'
 import { githubTokenExpiration, gitlabTokenExpiration } from '@/lib/credentials/vendor-token-expiry'
 import { buildJupyterAuthHeaders, normalizeJupyterServerUrl } from '@/lib/internal/jupyter/protocol'
+import { readAnyDocAuthHeaders } from '@/lib/internal/readanydoc/protocol'
 import { normalizeBambooHRCompanyDomain } from '@/lib/oauth/bamboohr'
 import { getDashboardHost } from '@/tools/amplitude/utils'
 import { ashbyAuthHeaders } from '@/tools/ashby/utils'
@@ -1116,6 +1117,32 @@ export const validateQdrantServiceAccount = tokenCheckValidator({
       throw new TokenServiceAccountValidationError('provider_unavailable', 502, {
         step: 'verify',
         reason: 'Qdrant returned no collection list',
+      })
+    }
+    return true
+  },
+})
+
+/**
+ * Listing jobs (`GET /jobs?limit=1`) is a read a ReadAnyDoc server answers only with the right
+ * bearer key once READANYDOC_API_KEY is set (401 otherwise); `/version` and `/health` are open, so
+ * they prove nothing. The server URL is one the user chose, so the check runs through the same
+ * `selfHostedService` egress the tools use, and an answer without a job list is not taken as proof.
+ * https://readanydoc.com/docs/reference/http/
+ */
+export const validateReadAnyDocServiceAccount = tokenCheckValidator({
+  serviceLabel: 'ReadAnyDoc',
+  domain: ({ domain }) => normalizeHttpBaseUrl(refuseUnsafeTypedUrl(domain)),
+  egress: 'selfHostedService',
+  request: ({ apiToken, domain = '' }) => ({
+    url: `${domain}/jobs?limit=1&exclude_configs=true`,
+    headers: { ...readAnyDocAuthHeaders(apiToken), Accept: 'application/json' },
+  }),
+  acceptsBody: (body) => {
+    if (!Array.isArray(toRecord(body).jobs)) {
+      throw new TokenServiceAccountValidationError('provider_unavailable', 502, {
+        step: 'verify',
+        reason: 'ReadAnyDoc returned no job list',
       })
     }
     return true
