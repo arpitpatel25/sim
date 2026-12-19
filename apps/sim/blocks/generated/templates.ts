@@ -235,6 +235,7 @@ import {
   RampIcon,
   RB2BIcon,
   RDSIcon,
+  ReadAnyDocIcon,
   RedditIcon,
   RedisIcon,
   ReductoIcon,
@@ -14968,6 +14969,27 @@ export const BLOCK_TEMPLATES: Readonly<Record<string, readonly BlockTemplate[]>>
       category: 'support',
       tags: ['support', 'vector-search', 'automation'],
       alsoIntegrations: ['embeddings', 'zendesk'],
+    },
+  ],
+  readanydoc: [
+    {
+      icon: ReadAnyDocIcon,
+      title: 'ReadAnyDoc invoice extractor with citations',
+      prompt:
+        'Build a workflow that sends each uploaded invoice to my ReadAnyDoc server, extracts vendor, invoice number, line items and total with citations, writes them to a table, and flags any invoice whose line items do not add up to the total.',
+      modules: ['files', 'tables', 'agent', 'workflows'],
+      category: 'operations',
+      tags: ['finance', 'automation'],
+    },
+    {
+      icon: ReadAnyDocIcon,
+      title: 'ReadAnyDoc + knowledge base loader',
+      prompt:
+        'Create a workflow that parses every PDF in a Drive folder on my ReadAnyDoc server and upserts the Markdown chunks into a knowledge base with their page numbers as metadata.',
+      modules: ['knowledge-base', 'files', 'agent', 'workflows'],
+      category: 'operations',
+      tags: ['enterprise', 'sync'],
+      alsoIntegrations: ['google_drive'],
     },
   ],
   qualys: [

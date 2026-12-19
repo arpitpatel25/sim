@@ -26,7 +26,6 @@ const auth = { accessToken: 'rad-key', domain: 'https://docs.example.com/' }
 
 describe('ReadAnyDoc operations', () => {
   beforeEach(() => {
-    vi.clearAllMocks()
     mockResolveFileInputToUrl.mockResolvedValue({ fileUrl: 'https://files.example.com/doc.pdf' })
     mockValidateUrlWithDNS.mockResolvedValue({ isValid: true, resolvedIP: '203.0.113.1' })
     mockSecureFetchWithPinnedIP.mockResolvedValue(jsonResponse({ job_id: 'job-1', result: {} }))

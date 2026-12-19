@@ -10208,6 +10208,10 @@ const toolIds: string[] = JSON.parse(
 ,\
 "rds_update"\
 ,\
+"readanydoc_extract"\
+,\
+"readanydoc_parse"\
+,\
 "reddit_delete"\
 ,\
 "reddit_edit"\

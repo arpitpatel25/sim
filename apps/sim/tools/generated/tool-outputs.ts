@@ -10202,6 +10202,10 @@ const toolOutputs: Record<string, unknown> = JSON.parse(
 ,\
 "rds_update":{"message":{"type":"string","description":"Operation status message"},"rows":{"type":"array","description":"Array of updated rows"},"rowCount":{"type":"number","description":"Number of rows updated"}}\
 ,\
+"readanydoc_extract":{"job_id":{"type":"string","description":"Identifier of the extract job on your server"},"duration":{"type":"number","description":"Processing time in seconds"},"usage":{"type":"json","description":"Pages and fields returned","optional":true},"result":{"type":"json","description":"Extracted fields in the schema shape; with citations on, each value is { value, citations }"},"warnings":{"type":"array","description":"Required fields that came back empty and printed values the output left out"}}\
+,\
+"readanydoc_parse":{"job_id":{"type":"string","description":"Identifier of the parse job on your server"},"duration":{"type":"number","description":"Processing time in seconds"},"usage":{"type":"json","description":"Pages and credits used","optional":true},"result":{"type":"json","description":"Parsed document: chunks with Markdown content and blocks with page and bounding box"}}\
+,\
 "reddit_delete":{"success":{"type":"boolean","description":"Whether the deletion was successful"},"message":{"type":"string","description":"Success or error message"}}\
 ,\
 "reddit_edit":{"success":{"type":"boolean","description":"Whether the edit was successful"},"message":{"type":"string","description":"Success or error message"},"data":{"type":"object","description":"Updated content data","properties":{"id":{"type":"string","description":"Edited thing ID"},"body":{"type":"string","description":"Updated comment body (for comments)","optional":true},"selftext":{"type":"string","description":"Updated post text (for self posts)","optional":true}}}}\

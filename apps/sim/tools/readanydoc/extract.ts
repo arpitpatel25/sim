@@ -1,3 +1,4 @@
+import { getErrorMessage } from '@sim/utils/errors'
 import {
   buildReadAnyDocDocumentInput,
   READANYDOC_AUTH_PARAMS,
@@ -56,7 +57,7 @@ export const readAnyDocExtractTool: InternalToolConfig<
       try {
         body.schema = parseSchema(params.schema)
       } catch (error) {
-        throw new Error(`Invalid schema: ${error instanceof Error ? error.message : String(error)}`)
+        throw new Error(`Invalid schema: ${getErrorMessage(error, String(error))}`)
       }
       if (typeof params.systemPrompt === 'string' && params.systemPrompt.trim()) {
         body.systemPrompt = params.systemPrompt.trim()

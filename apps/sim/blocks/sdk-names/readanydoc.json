@@ -1,0 +1,12 @@
+{
+  "namespace": "readanydoc",
+  "methods": {
+    "readanydoc_extract": "extractFields",
+    "readanydoc_parse": "parseDocument"
+  },
+  "paramAliases": {
+    "action": {
+      "oauthCredential": "credential"
+    }
+  }
+}

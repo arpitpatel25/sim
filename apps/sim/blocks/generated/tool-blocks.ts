@@ -5104,6 +5104,8 @@ export const TOOL_BLOCK_TYPES: Readonly<Record<string, string>> = {
   rds_introspect: 'rds',
   rds_query: 'rds',
   rds_update: 'rds',
+  readanydoc_extract: 'readanydoc',
+  readanydoc_parse: 'readanydoc',
   reddit_delete: 'reddit',
   reddit_edit: 'reddit',
   reddit_get_comments: 'reddit',

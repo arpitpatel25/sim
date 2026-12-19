@@ -253,6 +253,7 @@ import {
   RampIcon,
   RB2BIcon,
   RDSIcon,
+  ReadAnyDocIcon,
   RedditIcon,
   RedisIcon,
   ReductoIcon,
@@ -3018,6 +3019,13 @@ export const BLOCK_DISPLAY: Readonly<Record<string, BlockDisplay>> = {
     bgColor: '#1A223F',
     icon: QdrantIcon,
     hideFromToolbar: false,
+  },
+  readanydoc: {
+    type: 'readanydoc',
+    name: 'ReadAnyDoc',
+    category: 'tools',
+    bgColor: '#E8F3EE',
+    icon: ReadAnyDocIcon,
   },
   qualys: {
     type: 'qualys',

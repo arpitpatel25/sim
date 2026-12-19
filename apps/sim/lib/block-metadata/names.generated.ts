@@ -249,6 +249,7 @@ export const BLOCK_NAMES: Readonly<Record<string, string>> = {
   ramp: 'Ramp',
   rb2b_v2: 'RB2B',
   rds_v2: 'Amazon RDS',
+  readanydoc: 'ReadAnyDoc',
   reddit: 'Reddit',
   redis: 'Redis',
   reducto_v3: 'Reducto',

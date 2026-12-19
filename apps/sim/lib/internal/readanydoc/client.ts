@@ -1,3 +1,4 @@
+import { getErrorMessage } from '@sim/utils/errors'
 import { normalizeHttpBaseUrl } from '@/lib/core/security/input-validation'
 import {
   MAX_JSON_API_RESPONSE_BYTES,
@@ -8,13 +9,13 @@ import { ReadAnyDocOperationError } from '@/lib/internal/readanydoc/errors'
 import { readAnyDocAuthHeaders } from '@/lib/internal/readanydoc/protocol'
 
 /** Normalizes a user's ReadAnyDoc server URL to the base the API routes hang off. */
-export function normalizeReadAnyDocServerUrl(raw: string | undefined): string {
+function normalizeReadAnyDocServerUrl(raw: string | undefined): string {
   try {
     return normalizeHttpBaseUrl(raw)
   } catch (error) {
     throw new ReadAnyDocOperationError(400, {
       success: false,
-      error: `Invalid ReadAnyDoc server URL: ${error instanceof Error ? error.message : String(error)}`,
+      error: `Invalid ReadAnyDoc server URL: ${getErrorMessage(error, String(error))}`,
     })
   }
 }

@@ -8660,6 +8660,23 @@ export function BedrockIcon(props: SVGProps<SVGSVGElement>) {
   )
 }
 
+export function ReadAnyDocIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      {...props}
+      fill='none'
+      stroke='currentColor'
+      strokeWidth='2.2'
+      viewBox='0 0 32 32'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path d='M2.5 9.5h9M5.5 16h6M2.5 22.5h9' strokeLinecap='round' />
+      <rect height='22' rx='2.5' width='16.5' x='13' y='5' />
+      <path d='M13 12.3h16.5M13 19.7h16.5M21.25 5v22' />
+    </svg>
+  )
+}
+
 export function ReductoIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg

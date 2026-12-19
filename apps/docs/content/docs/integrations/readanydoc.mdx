@@ -1,0 +1,88 @@
+---
+title: ReadAnyDoc
+description: Parse documents and extract fields on your own ReadAnyDoc server
+integration:
+  type: "readanydoc"
+  color: "#E8F3EE"
+---
+
+import { ReferenceDetails } from "@/components/ui/reference-details"
+
+
+{/* MANUAL-CONTENT-START:intro */}
+[ReadAnyDoc](https://readanydoc.com) is an open-source (Apache-2.0) document parser you run yourself, with a Reducto-compatible HTTP API. It reads each page with a vision model on your own key, so documents go only to your server and the model provider you choose.
+
+With the ReadAnyDoc block, you can:
+
+- **Parse documents**: turn PDFs, scans, photos and Office files into Markdown chunks and blocks, each with its page and bounding box
+- **Extract fields**: pull the fields of a JSON schema out of a document, with an optional citation (page and box) for every value and warnings for required fields that came back empty
+
+To connect, run `readanydoc serve` or the Docker image with `READANYDOC_API_KEY` set, at a URL Sim can reach, then save that key and the server URL as a ReadAnyDoc credential.
+
+In Sim, the ReadAnyDoc block lets your agents read invoices, contracts and forms into tables, and keep the source location of each value so a reviewer can check it on the page.
+{/* MANUAL-CONTENT-END */}
+
+## Use the block [#usage-instructions]
+
+Read PDFs, scans, photos and Office files on a ReadAnyDoc server you run (open source, Apache-2.0, Reducto-compatible API). Parse returns Markdown chunks and blocks with the page and position of each; Extract returns the fields of a JSON schema, optionally with a citation for every value.
+
+## Actions
+
+### ReadAnyDoc Parse
+
+Read a document on your own ReadAnyDoc server into Markdown chunks and blocks, each with its page and position
+
+<ReferenceDetails>
+
+#### Input
+
+| Parameter | Type | Required | Description |
+| --------- | ---- | -------- | ----------- |
+| `filePath` | string | No | URL of the document to read |
+| `file` | file | No | Document to read \(PDF, image, DOCX, XLSX, PPTX and more\) |
+| `fileUpload` | object | No | File upload data from file-upload component |
+| `pages` | array | No | Pages to read \(1-indexed page numbers\) |
+| `tableOutputFormat` | string | No | Table output format \(`md` for Markdown or `html` for HTML\). Defaults to `md`. |
+
+#### Output
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `job_id` | string | Identifier of the parse job on your server |
+| `duration` | number | Processing time in seconds |
+| `usage` | json | Pages and credits used |
+| `result` | json | Parsed document: chunks with Markdown content and blocks with page and bounding box |
+
+</ReferenceDetails>
+
+### ReadAnyDoc Extract
+
+Pull the fields of a JSON schema out of a document on your own ReadAnyDoc server, optionally with the page and position of every value
+
+<ReferenceDetails>
+
+#### Input
+
+| Parameter | Type | Required | Description |
+| --------- | ---- | -------- | ----------- |
+| `filePath` | string | No | URL of the document to read |
+| `file` | file | No | Document to read \(PDF, image, DOCX, XLSX, PPTX and more\) |
+| `fileUpload` | object | No | File upload data from file-upload component |
+| `pages` | array | No | Pages to read \(1-indexed page numbers\) |
+| `schema` | json | Yes | JSON Schema of the fields to extract |
+| `systemPrompt` | string | No | Extra instructions for the extraction |
+| `citations` | boolean | No | Return each value as \{ value, citations \} with its page and bounding box |
+
+#### Output
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `job_id` | string | Identifier of the extract job on your server |
+| `duration` | number | Processing time in seconds |
+| `usage` | json | Pages and fields returned |
+| `result` | json | Extracted fields in the schema shape; with citations on, each value is \{ value, citations \} |
+| `warnings` | array | Required fields that came back empty and printed values the output left out |
+
+</ReferenceDetails>
+
+

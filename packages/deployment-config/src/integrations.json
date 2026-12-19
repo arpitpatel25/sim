@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-19",
   "integrations": [
     {
       "type": "onepassword",
@@ -26064,6 +26064,35 @@
       "integrationType": "sales",
       "tags": ["enrichment", "sales-engagement", "identity"],
       "updatedAt": "2026-11-10"
+    },
+    {
+      "type": "readanydoc",
+      "slug": "readanydoc",
+      "name": "ReadAnyDoc",
+      "description": "Parse documents and extract fields on your own ReadAnyDoc server",
+      "longDescription": "Read PDFs, scans, photos and Office files on a ReadAnyDoc server you run (open source, Apache-2.0, Reducto-compatible API). Parse returns Markdown chunks and blocks with the page and position of each; Extract returns the fields of a JSON schema, optionally with a citation for every value.",
+      "bgColor": "#E8F3EE",
+      "iconName": "ReadAnyDocIcon",
+      "docsUrl": "https://docs.sim.ai/integrations/readanydoc",
+      "operations": [
+        {
+          "name": "Parse Document",
+          "description": "Read a document on your own ReadAnyDoc server into Markdown chunks and blocks, each with its page and position"
+        },
+        {
+          "name": "Extract Fields",
+          "description": "Pull the fields of a JSON schema out of a document on your own ReadAnyDoc server, optionally with the page and position of every value"
+        }
+      ],
+      "operationCount": 2,
+      "triggers": [],
+      "triggerCount": 0,
+      "authType": "oauth",
+      "oauthServiceId": "readanydoc",
+      "category": "tools",
+      "integrationType": "ai",
+      "tags": ["document-processing", "ocr"],
+      "updatedAt": "2026-12-19"
     },
     {
       "type": "reddit",

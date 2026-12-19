@@ -99,10 +99,10 @@ export const ReadAnyDocBlock: BlockConfig = {
       title: 'Operation',
       type: 'dropdown',
       options: [
-        { label: 'Parse Document', id: PARSE },
-        { label: 'Extract Fields', id: EXTRACT },
+        { label: 'Parse Document', id: 'readanydoc_parse' },
+        { label: 'Extract Fields', id: 'readanydoc_extract' },
       ],
-      value: () => PARSE,
+      value: () => 'readanydoc_parse',
     },
     {
       id: 'credential',
@@ -186,7 +186,7 @@ export const ReadAnyDocBlock: BlockConfig = {
     },
   ],
   tools: {
-    access: [PARSE, EXTRACT],
+    access: ['readanydoc_parse', 'readanydoc_extract'],
     config: {
       tool: (params) => params.operation,
       params: (params, context) =>

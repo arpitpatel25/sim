@@ -133,6 +133,7 @@ export const SERVICE_ACCOUNT_PROVIDER_BY_OAUTH_SERVICE_ID = {
   railway: 'railway-service-account',
   ramp: 'ramp-service-account',
   rb2b: 'rb2b-service-account',
+  readanydoc: 'readanydoc-service-account',
   reducto: 'reducto-service-account',
   resend: 'resend-service-account',
   rippling: 'rippling-service-account',

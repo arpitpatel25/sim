@@ -39,6 +39,7 @@ import {
   validatePlanetScaleServiceAccount,
   validateQdrantServiceAccount,
   validateRailwayServiceAccount,
+  validateReadAnyDocServiceAccount,
   validateResendServiceAccount,
   validateServiceNowServiceAccount,
   validateSplunkServiceAccount,
@@ -985,6 +986,50 @@ describe('Qdrant saved API key verification', () => {
       validateQdrantServiceAccount({
         apiToken: 'key',
         domain: 'https://user:pw@qdrant.example.com',
+      })
+    ).rejects.toMatchObject({ code: 'invalid_credentials' })
+    expect(secureFetch).not.toHaveBeenCalled()
+  })
+})
+
+describe('ReadAnyDoc saved server credential verification', () => {
+  const secureFetch = inputValidationMockFns.mockSecureFetchWithPinnedIP
+
+  function reply(response: Response) {
+    inputValidationMockFns.mockValidateUrlWithDNS.mockReset().mockResolvedValue({
+      isValid: true,
+      resolvedIP: '203.0.113.20',
+      originalHostname: 'docs.example.com',
+    })
+    secureFetch.mockReset().mockResolvedValue(response)
+  }
+
+  it('accepts a key the server answers with a job list', async () => {
+    reply(jsonResponse({ jobs: [] }))
+
+    await expect(
+      validateReadAnyDocServiceAccount({ apiToken: 'key', domain: 'https://docs.example.com' })
+    ).resolves.toMatchObject({ displayName: 'ReadAnyDoc (https://docs.example.com)' })
+    expect(secureFetch.mock.calls[0][0]).toBe(
+      'https://docs.example.com/jobs?limit=1&exclude_configs=true'
+    )
+  })
+
+  it('does not take a 200 without a job list, such as a proxy page, as proof', async () => {
+    reply(jsonResponse({ ok: true }))
+
+    await expect(
+      validateReadAnyDocServiceAccount({ apiToken: 'any', domain: 'https://docs.example.com' })
+    ).rejects.toMatchObject({ code: 'provider_unavailable' })
+  })
+
+  it('refuses a URL carrying credentials before any request', async () => {
+    reply(jsonResponse({ jobs: [] }))
+
+    await expect(
+      validateReadAnyDocServiceAccount({
+        apiToken: 'key',
+        domain: 'https://user:pw@docs.example.com',
       })
     ).rejects.toMatchObject({ code: 'invalid_credentials' })
     expect(secureFetch).not.toHaveBeenCalled()

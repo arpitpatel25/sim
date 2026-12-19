@@ -6269,6 +6269,15 @@ export const BLOCK_SKILLS: Readonly<Record<string, readonly SuggestedSkill[]>> =
         '# Fetch Points By ID\n\nLook up known points directly.\n\n## Steps\n1. Use the Fetch operation with the Qdrant URL, Collection, and API Key.\n2. Provide the IDs as a JSON array of the points to retrieve.\n3. Choose the Return Data option to control whether payloads and vectors are included.\n\n## Output\nThe requested points with their payloads (and vectors if requested), plus a note on any IDs that were not found.',
     },
   ],
+  readanydoc: [
+    {
+      name: 'extract-cited-fields',
+      description:
+        'Pull schema fields out of a document with the page and position of every value.',
+      content:
+        '# Extract Cited Fields\n\nRead a document on a self-hosted ReadAnyDoc server and return the fields of a schema.\n\n## Steps\n1. Pass the document and a JSON schema of the fields you need.\n2. Turn on citations to get each value as { value, citations } with its page and bounding box.\n3. Check the warnings list for required fields that came back empty.\n4. Write the values downstream, keeping the citation so a reviewer can find each one on the page.\n\n## Output\nReturn the extracted record and any warnings. Flag fields with no citation.',
+    },
+  ],
   qualys: [
     {
       name: 'explain-cve-exposure',

@@ -316,6 +316,7 @@ export const DOCS_MANIFEST: readonly string[] = [
   'integrations/ramp.mdx',
   'integrations/rb2b.mdx',
   'integrations/rds.mdx',
+  'integrations/readanydoc.mdx',
   'integrations/reddit.mdx',
   'integrations/redis.mdx',
   'integrations/reducto.mdx',
