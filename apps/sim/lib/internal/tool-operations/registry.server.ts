@@ -1575,6 +1575,8 @@ const GUARDRAILS_TOOL_IDS = ['guardrails_validate'] as const
 
 const MISTRAL_TOOL_IDS = ['mistral_parser', 'mistral_parser_v2', 'mistral_parser_v3'] as const
 
+const READANYDOC_TOOL_IDS = ['readanydoc_parse', 'readanydoc_extract'] as const
+
 const REDUCTO_TOOL_IDS = ['reducto_parser', 'reducto_parser_v2'] as const
 
 const PULSE_TOOL_IDS = ['pulse_parser', 'pulse_parser_v2'] as const
@@ -2105,6 +2107,9 @@ registerFamily(handlerLoaders, GUARDRAILS_TOOL_IDS, async () => {
 })
 registerFamily(handlerLoaders, MISTRAL_TOOL_IDS, async () => {
   return (await import('@/lib/internal/mistral/execute-tool')).executeMistralTool
+})
+registerFamily(handlerLoaders, READANYDOC_TOOL_IDS, async () => {
+  return (await import('@/lib/internal/readanydoc/execute-tool')).executeReadAnyDocTool
 })
 registerFamily(handlerLoaders, REDUCTO_TOOL_IDS, async () => {
   return (await import('@/lib/internal/reducto/execute-tool')).executeReductoTool

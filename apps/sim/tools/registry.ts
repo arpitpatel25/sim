@@ -5528,6 +5528,7 @@ import {
   redisSetTool,
   redisTtlTool,
 } from '@/tools/redis'
+import { readAnyDocExtractTool, readAnyDocParseTool } from '@/tools/readanydoc'
 import { reductoParserTool, reductoParserV2Tool } from '@/tools/reducto'
 import {
   resendCancelEmailTool,
@@ -12688,6 +12689,8 @@ export const tools: Record<string, ExecutableToolConfig> = {
   mistral_parser: mistralParserTool,
   mistral_parser_v2: mistralParserV2Tool,
   mistral_parser_v3: mistralParserV3Tool,
+  readanydoc_extract: readAnyDocExtractTool,
+  readanydoc_parse: readAnyDocParseTool,
   reducto_parser: reductoParserTool,
   reducto_parser_v2: reductoParserV2Tool,
   textract_analyze_expense: textractAnalyzeExpenseTool,
